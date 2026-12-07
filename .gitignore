@@ -1,6 +1,6 @@
 # build output
 *.o
-dwm-6.4/dwm
+dwm-6.8/dwm
 slstatus/slstatus
 
 # patch leftovers and backups

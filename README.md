@@ -25,7 +25,7 @@ If X or dwm exits, getty logs in again and X comes back up. So quitting dwm rest
 
 | What | Where |
 |---|---|
-| dwm source + config (the live build) | `~/.config/suckless/dwm-6.4/` (`config.h`) |
+| dwm source + config (the live build, dwm 6.8) | `~/.config/suckless/dwm-6.8/` (`config.h`) |
 | status bar (slstatus) | `~/.config/suckless/slstatus/` (`config.h`, `nettype.sh`, `volume.sh`) |
 | dmenu (live build) | `~/.config/suckless/dmenu/` (separate git checkout, ignored by this repo) |
 | installed binaries | `/usr/local/bin/` (`dwm`, `slstatus`, `dmenu*`, `volume.sh`) |
@@ -40,7 +40,7 @@ If X or dwm exits, getty logs in again and X comes back up. So quitting dwm rest
 ## Rebuilding
 
 ```sh
-cd ~/.config/suckless/dwm-6.4       # or ../slstatus, ../dmenu
+cd ~/.config/suckless/dwm-6.8       # or ../slstatus, ../dmenu
 sudo make clean install
 ```
 
@@ -53,7 +53,8 @@ Edit `config.h`, not `config.def.h`. `config.def.h` is kept as a copy of `config
 
 ## dwm patches applied
 
-The patch files are in `dwm-6.4/patches/`. These are in the code:
+The patch files are in `dwm-6.8/patches/`. Most were written for older dwm versions; the code was moved
+from 6.4 to 6.8 by hand (Dec 2026). These are in the code:
 
 - **autostart**: runs `~/.dwm/autostart.sh`
 - **attachbottom**: new windows go to the bottom of the stack, not to master
@@ -66,6 +67,9 @@ The patch files are in `dwm-6.4/patches/`. These are in the code:
 - **statusallmons**: status shown on every monitor
 - **notitle**: no window title in the bar
 - **Cycle**: `Mod+Left/Right` moves to the previous/next tag
+
+One local fix on top: dwm 6.8 ignores SIGCHLD, and programs started from `autostart.sh` would inherit that
+(slstatus then shows n/a for its shell commands). `runautostart()` resets SIGCHLD to default while it runs the scripts.
 
 ## Keys (Mod = Super)
 
