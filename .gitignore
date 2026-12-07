@@ -1,0 +1,14 @@
+# build output
+*.o
+dwm-6.4/dwm
+slstatus/slstatus
+
+# patch leftovers and backups
+*.orig
+*.rej
+*_bck
+
+# separate git checkouts, not part of this repo
+/dwm/
+/dmenu/
+/st/
